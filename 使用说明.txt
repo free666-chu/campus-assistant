@@ -43,11 +43,10 @@ python run.py show             打印摘要
 python run.py login --headed   单独登录
 
 【子模块目录】
-两个数据源是独立项目，本程序只引用它们，不改动源码，登录态与缓存直接复用：
-- 到梦空间：github.com/free666-chu/dreamspace-task-module（含 dreamspace/ 包）
-- 学习通：github.com/free666-chu/xuexitong-assistant（含 xuexitong/ 包）
-默认与这两个目录同级即可自动找到；放在别处就设环境变量
-DREAMSPACE_HOME / XUEXITONG_HOME，或改 campus/config.py 里的默认值。
+两个子模块来自 xuexitong-assistant 与 dreamspace-task-module 两个仓库，默认按“与本仓库同级”查找，不改动其源码：
+- 到梦空间：<上级目录>\dreamspace-task-module\（含 dreamspace\ 包）
+- 学习通：<上级目录>\xuexitong-assistant\（含 xuexitong\ 包）
+放在别处也行，设环境变量 DREAMSPACE_HOME / XUEXITONG_HOME 指过去，或改 campus/config.py。
 
 【注意】
 - 手机和电脑必须同一 Wi-Fi；校园网开了设备隔离会互相访问不到。

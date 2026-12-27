@@ -16,13 +16,11 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "web"
 
 # 两个子模块的“家目录”（该目录下必须直接包含 dreamspace/ 或 xuexitong/ 包）。
-# 默认指向原程序所在位置；若目录变化，可设置环境变量或直接修改下方默认值。
+# 默认取「与本仓库同级」的两个子仓库；目录不同时用环境变量覆盖。
 DREAMSPACE_HOME_ENV = "DREAMSPACE_HOME"
 XUEXITONG_HOME_ENV = "XUEXITONG_HOME"
-# 默认按“同级目录”查找：本仓库与两个子模块放在同一层即可
-_SIBLING = ROOT.parent
-DEFAULT_DREAMSPACE_HOME = str(_SIBLING / "dreamspace-task-module")
-DEFAULT_XUEXITONG_HOME = str(_SIBLING / "xuexitong-assistant")
+DEFAULT_DREAMSPACE_HOME = str(ROOT.parent / "dreamspace-task-module")
+DEFAULT_XUEXITONG_HOME = str(ROOT.parent / "xuexitong-assistant")
 
 # 服务 worker / 应用图标
 ICON_192 = WEB_DIR / "icons" / "icon-192.png"

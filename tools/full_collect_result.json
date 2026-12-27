@@ -1,0 +1,254 @@
+{
+  "_note": "示例数据：演示接口返回结构，内容为合成值，非真实账号信息",
+  "ok": true,
+  "generated_at": "2026-09-01 08:00",
+  "generated_ts": 1788220800.0,
+  "profile": {
+    "name": "示例同学",
+    "school": "示例大学(本科生院)(学生)"
+  },
+  "timetable": {
+    "semester": "2026-2027 第1学期",
+    "week": "1",
+    "days": [
+      {
+        "weekday": "周一",
+        "date": "09-01",
+        "courses": [
+          {
+            "name": "示例课程A",
+            "room": "教学楼101",
+            "color": "",
+            "start": 1,
+            "end": 2,
+            "start_time": "08:00",
+            "end_time": "09:35"
+          }
+        ]
+      },
+      {
+        "weekday": "周二",
+        "date": "09-02",
+        "courses": [
+          {
+            "name": "示例课程B",
+            "room": "教学楼202",
+            "color": "",
+            "start": 3,
+            "end": 4,
+            "start_time": "10:00",
+            "end_time": "11:35"
+          }
+        ]
+      },
+      {
+        "weekday": "周三",
+        "date": "09-03",
+        "courses": [
+          {
+            "name": "示例课程A",
+            "room": "教学楼101",
+            "color": "",
+            "start": 1,
+            "end": 2,
+            "start_time": "08:00",
+            "end_time": "09:35"
+          }
+        ]
+      },
+      {
+        "weekday": "周四",
+        "date": "09-04",
+        "courses": [
+          {
+            "name": "示例课程C",
+            "room": "实验楼305",
+            "color": "",
+            "start": 5,
+            "end": 6,
+            "start_time": "14:30",
+            "end_time": "16:05"
+          }
+        ]
+      },
+      {
+        "weekday": "周五",
+        "date": "09-05",
+        "courses": [
+          {
+            "name": "示例课程B",
+            "room": "教学楼202",
+            "color": "",
+            "start": 3,
+            "end": 4,
+            "start_time": "10:00",
+            "end_time": "11:35"
+          }
+        ]
+      },
+      {
+        "weekday": "周六",
+        "date": "09-06",
+        "courses": []
+      },
+      {
+        "weekday": "周日",
+        "date": "09-07",
+        "courses": []
+      }
+    ],
+    "periods": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "period_times": {
+      "1": "08:00-08:45",
+      "2": "08:50-09:35",
+      "3": "10:00-10:45",
+      "4": "10:50-11:35",
+      "5": "14:30-15:15",
+      "6": "15:20-16:05",
+      "7": "16:30-17:15",
+      "8": "17:20-18:05",
+      "9": "19:00-19:45",
+      "10": "19:50-20:35",
+      "11": "20:40-21:25",
+      "12": "21:30-22:15"
+    },
+    "blocks_count": 5
+  },
+  "courses": [
+    {
+      "name": "示例课程A",
+      "courseid": 1000,
+      "clazzid": 2000,
+      "cpi": 3000,
+      "href": "https://example.edu/course/1000",
+      "progress": "0/10",
+      "percent": 0,
+      "teacher": "示例教师",
+      "raw": "",
+      "finished": false
+    },
+    {
+      "name": "示例课程B",
+      "courseid": 1001,
+      "clazzid": 2001,
+      "cpi": 3001,
+      "href": "https://example.edu/course/1001",
+      "progress": "0/10",
+      "percent": 0,
+      "teacher": "示例教师",
+      "raw": "",
+      "finished": false
+    },
+    {
+      "name": "示例课程C",
+      "courseid": 1002,
+      "clazzid": 2002,
+      "cpi": 3002,
+      "href": "https://example.edu/course/1002",
+      "progress": "0/10",
+      "percent": 0,
+      "teacher": "示例教师",
+      "raw": "",
+      "finished": false
+    }
+  ],
+  "courses_summary": {
+    "total": 3,
+    "finished": 0,
+    "unfinished": 3,
+    "unfinished_names": [
+      "示例课程A",
+      "示例课程B",
+      "示例课程C"
+    ]
+  },
+  "tasks": {
+    "unexpired": [
+      {
+        "title": "示例作业 1",
+        "type": "作业",
+        "status": "待批阅",
+        "done": true,
+        "deadline_text": "剩余 2 天",
+        "deadline_ts": 1790000000.0,
+        "course": "示例课程A",
+        "courseid": 1000,
+        "deadline": "2026-09-03 23:59",
+        "remaining_seconds": 172800.0,
+        "expired": false,
+        "remaining_text": "剩余 2 天"
+      },
+      {
+        "title": "示例作业 2",
+        "type": "作业",
+        "status": "未交",
+        "done": false,
+        "deadline_text": "剩余 2 天",
+        "deadline_ts": 1790000000.0,
+        "course": "示例课程B",
+        "courseid": 1000,
+        "deadline": "2026-09-05 23:59",
+        "remaining_seconds": 172800.0,
+        "expired": false,
+        "remaining_text": "剩余 2 天"
+      }
+    ],
+    "expired": [
+      {
+        "title": "示例作业 3",
+        "type": "作业",
+        "status": "未交",
+        "done": false,
+        "deadline_text": "剩余 2 天",
+        "deadline_ts": 1790000000.0,
+        "course": "示例课程C",
+        "courseid": 1000,
+        "deadline": "2026-08-20 23:59",
+        "remaining_seconds": 172800.0,
+        "expired": true,
+        "remaining_text": "剩余 2 天"
+      }
+    ],
+    "unknown": [
+      {
+        "title": "示例作业 4",
+        "type": "作业",
+        "status": "已互评",
+        "done": true,
+        "deadline_text": "",
+        "deadline_ts": null,
+        "course": "示例课程A",
+        "courseid": 1000,
+        "deadline": "",
+        "remaining_seconds": null,
+        "expired": false,
+        "remaining_text": "无截止时间"
+      }
+    ]
+  },
+  "tasks_summary": {
+    "total": 4,
+    "unexpired": 2,
+    "expired": 1,
+    "unknown": 1
+  },
+  "skipped_courses": [
+    {
+      "course": "示例课程D",
+      "reason": "未找到课程门户 iframe"
+    }
+  ]
+}

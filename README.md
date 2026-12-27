@@ -21,10 +21,14 @@ campus-assistant/
 │  ├─ aggregator.py   合并两模块数据为统一 JSON
 │  ├─ server.py       统一 HTTP 服务 + PWA 静态服务
 │  └─ __init__.py     统一入口 fetch_cached / fetch_all / serve
-├─ web/               安卓手机端 PWA（index.html / app.js / style.css / sw.js / manifest）
-├─ tools/make_icons.py 应用图标生成脚本（已生成 web/icons/*.png）
+├─ web/               安卓手机端 PWA（index.html / app.js / style.css / sw.js / manifest / icons）
+├─ android/           原生安卓工程（Kotlin + WebView），详见 android/README.md
+├─ tools/             开发期脚本：图标生成、抓取探针与诊断（见文末说明）
+├─ data/              运行时目录，扫码二维码等文件由服务自动生成，不入库
 ├─ run.py             命令行入口
 ├─ 启动校园助手.bat     双击启动
+├─ 登录一次.bat        首次登录两个模块
+├─ LICENSE            MIT
 ├─ README.md
 └─ 使用说明.txt
 ```
@@ -83,10 +87,10 @@ python run.py login --headed     # 单独登录（各模块首次扫码一次）
 
 ## 七、子模块路径配置
 
-统一后端 **不改动** 两个原程序源码，直接复用它们已保存的登录态与缓存。默认按以下位置查找：
+统一后端 **不改动** 两个原程序源码，直接复用它们已保存的登录态与缓存。两个子模块分别来自：
 
-- 到梦空间：<https://github.com/free666-chu/dreamspace-task-module>（含 `dreamspace/` 包）
-- 学习通：<https://github.com/free666-chu/xuexitong-assistant>（含 `xuexitong/` 包）
+- 到梦空间：[dreamspace-task-module](https://github.com/free666-chu/dreamspace-task-module)（含 `dreamspace/` 包）
+- 学习通：[xuexitong-assistant](https://github.com/free666-chu/xuexitong-assistant)（含 `xuexitong/` 包）
 
 把这两个仓库和本仓库放在同一层目录，就能自动找到：
 
@@ -97,14 +101,14 @@ python run.py login --headed     # 单独登录（各模块首次扫码一次）
 └─ xuexitong-assistant/     含 xuexitong/
 ```
 
-放别处也行，用环境变量指过去：
+放在别处也行，用环境变量指过去：
 
 ```powershell
-set DREAMSPACE_HOME=D:\somewhere\dreamspace-task-module
-set XUEXITONG_HOME=D:\somewhere\xuexitong-assistant
+set DREAMSPACE_HOME=D:\tools\dreamspace-task-module
+set XUEXITONG_HOME=D:\tools\xuexitong-assistant
 ```
 
-也可以直接改 `campus/config.py` 里的 `DEFAULT_DREAMSPACE_HOME` / `DEFAULT_XUEXITONG_HOME`。`GET /api/health` 会列出两个模块分别从哪个目录加载，配错了一眼就能看出来。
+未设置时按上面的同级目录推导，推导结果可在 `python run.py show` 的输出里核对；也可以直接改 `campus/config.py` 里的 `DEFAULT_DREAMSPACE_HOME` / `DEFAULT_XUEXITONG_HOME`。
 
 ## 八、依赖
 
@@ -130,3 +134,19 @@ set XUEXITONG_HOME=D:\somewhere\xuexitong-assistant
    线程数建议 4~8；过多会同时开多个 Edge 进程、占用内存，收益递减。
 
 改动位置：[campus/aggregator.py](campus/aggregator.py)（两平台并行）、原学习通模块 `xuexitong/collector.py`（逐门课并行，向后兼容：`XXT_COURSE_WORKERS=1` 时回到原来的串行逻辑）。
+
+## 十一、tools/ 下的脚本
+
+`tools/` 是开发期用过的一次性脚本，留档说明抓取思路，**不参与运行时**：
+
+| 脚本 | 作用 |
+| --- | --- |
+| `make_icons.py` / `make_android_icons.py` | 生成 PWA 图标与安卓启动图标（已生成 `web/icons/*.png`、`android/.../mipmap-*`） |
+| `probe_*.py` | 抓取探针：无头浏览器打开某个页面或接口，打印 DOM / 响应结构，用来定位字段所在位置 |
+| `diag_*.py` | 只读诊断：检查两个模块的登录 Cookie 是否还在、PWA 页面能否正常渲染 |
+| `test_*.py` | 小范围验证：并行抓取、课表解析、正文改写 |
+| `run_full_collect.py` | 跑一次完整抓取，把结果写到 `tools/full_collect_result.json` |
+| `_paths.py` | 所有脚本共用的路径解析：按环境变量或同级目录定位两个子仓库 |
+
+`tools/full_collect_result.json` 在仓库里是**合成样例**，只保留字段结构（`profile` / `timetable` / `courses` / `tasks`），值全是示例，不含真实账号数据。要看真实结构，跑一次 `python tools/run_full_collect.py` 会用本机抓取结果覆盖它，那份别提交。
+

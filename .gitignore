@@ -1,12 +1,23 @@
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
-dist/
-build/
-data/
-.profile/
+
+# 运行时生成：扫码二维码、抓取结果、日志
+data/*.png
+data/*.jpg
+tools/full_collect_result.json.bak
 *.log
-.idea/
+
+# 两个子模块的浏览器登录态（如有软链或副本落进来）
+.profile/
+**/Default/Cookies
+
+# 编辑器 / 系统
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -3,7 +3,8 @@ from pathlib import Path
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent.parent
+import _paths  # noqa: E402
+ROOT = Path(_paths.CAMPUS_ROOT)
 SRC = ROOT / "web" / "icons" / "icon-512.png"
 ANDROID = ROOT / "android" / "app" / "src" / "main" / "res"
 
